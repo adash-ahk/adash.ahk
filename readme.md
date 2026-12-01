@@ -212,7 +212,7 @@ _.drop([1, 2, 3], 5)
 _.drop([1, 2, 3], 0)
 ; => [1, 2, 3]
 
-_.drop("neo")
+_.drop("Neo")
 ; => ["e", "o"]
 
 _.drop(100)
@@ -251,7 +251,7 @@ _.dropRight([1, 2, 3], 5)
 _.dropRight([1, 2, 3], 0)
 ; => [1, 2, 3]
 
-_.dropRight("neo")
+_.dropRight("Neo")
 ; => ["n", "e"]
 
 _.dropRight(100)
@@ -279,25 +279,27 @@ array (Array): The array to query.
 #### Example
 
 ```autohotkey
-users := [ {user: "morpheus", active: true}
-		, {user: "neo", active: false}
-		, {user: "trinity", active: false} ]
+users := [ {user: "Morpheus", active: true}
+		, {user: "Neo", active: false}
+		, {user: "Trinity", active: false} ]
 _.dropRightWhile(users, fn_dropRightWhile)
-; => [{user: "morpheus", active: true}]
+; => [{user: "Morpheus", active: true}]
 
 fn_dropRightWhile(o)
+{
 	return !o.active
+}
 ; The _.matches iteratee shorthand.
-_.dropRightWhile(users, {user: "trinity", active: false})
-; => [{user: "morpheus", active: true}, {user: "neo", active: false}]
+_.dropRightWhile(users, {user: "Trinity", active: false})
+; => [{user: "Morpheus", active: true}, {user: "Neo", active: false}]
 
 ; The _.matchesProperty iteratee shorthand.
 _.dropRightWhile(users, ["active", false])
-; => [{user: "morpheus", active: true}]
+; => [{user: "Morpheus", active: true}]
 
 ; The _.property iteratee shorthand.
 _.dropRightWhile(users, "active")
-; => [{user: "morpheus", active: true}, {user: "neo", active: false}, {user: "trinity", active: false}]
+; => [{user: "Morpheus", active: true}, {user: "Neo", active: false}, {user: "Trinity", active: false}]
 
 ```
 
@@ -320,25 +322,27 @@ array (Array): The array to query.
 #### Example
 
 ```autohotkey
-users := [ {user: "morpheus", active: false}
-		, {user: "neo", active: false}
-		, {user: "trinity", active: true} ]
+users := [ {user: "Morpheus", active: false}
+		, {user: "Neo", active: false}
+		, {user: "Trinity", active: true} ]
 _.dropWhile(users, fn_dropWhile)
-; => [{user: "trinity", active: true}]
+; => [{user: "Trinity", active: true}]
 
 fn_dropWhile(o)
+{
 	return !o.active
+}
 ; The _.matches iteratee shorthand.
-_.dropWhile(users, {user: "morpheus", active: false})
-; => [{user: "neo", active: false}, {user: "trinity", active: true}]
+_.dropWhile(users, {user: "Morpheus", active: false})
+; => [{user: "Neo", active: false}, {user: "Trinity", active: true}]
 
 ; The _.matchesProperty iteratee shorthand.
 _.dropWhile(users, ["active", false])
-; => [{user: "trinity", active: true}]
+; => [{user: "Trinity", active: true}]
 
 ; The _.property iteratee shorthand.
 _.dropWhile(users, "active")
-; => [{user: "morpheus", active: false}, {user: "neo", active: false}, {user: "trinity", active: true}]
+; => [{user: "Morpheus", active: false}, {user: "Neo", active: false}, {user: "Trinity", active: true}]
 
 ```
 
@@ -398,14 +402,14 @@ array (Array): The array to inspect.
 #### Example
 
 ```autohotkey
-users := [{user: "cypher", active: false}
-		, {user: "tank", active: false}
-		, {user: "trinity", active: true}]
-_.findIndex(users, (o) => o.user == "cypher")
+users := [{user: "Cypher", active: false}
+		, {user: "Tank", active: false}
+		, {user: "Trinity", active: true}]
+_.findIndex(users, (o) => o.user == "Cypher")
 ; => 1
 
 ; The _.matches iteratee shorthand.
-_.findIndex(users, {user: "tank", active: false})
+_.findIndex(users, {user: "Tank", active: false})
 ; => 2
 
 ; The _.matchesProperty iteratee shorthand.
@@ -438,10 +442,10 @@ array (Array): The array to inspect.
 #### Example
 
 ```autohotkey
-users := [{user: "morpheus", active: true}
-		, {user: "neo", active: false}
-		, {user: "trinity", active: false}]
-_.findLastIndex(users, {user: "morpheus", active: true})
+users := [{user: "Morpheus", active: true}
+		, {user: "Neo", active: false}
+		, {user: "Trinity", active: false}]
+_.findLastIndex(users, {user: "Morpheus", active: true})
 ; => 1
 
 _.findLastIndex(users, ["active", true])
@@ -612,7 +616,7 @@ _.indexOf([1, 2, 1, 2], 2, 3)
 ; => 4
 
 _.stringCaseSense := true
-_.indexOf(["neo", "morpheus"], "Neo")
+_.indexOf(["Neo", "Morpheus"], "neo")
 ; => -1
 
 ```
@@ -802,7 +806,7 @@ _.lastIndexOf([1, 2, 1, 2], 1, 3)
 ; => 3
 
 _.stringCaseSense := true
-_.lastIndexOf(["neo", "morpheus"], "Neo")
+_.lastIndexOf(["Neo", "Morpheus"], "neo")
 ; => -1
 
 ```
@@ -1432,9 +1436,9 @@ array (Array): The array to query.
 _.takeRightWhile([1, 2, 3, 4], (v) => v > 2)
 ; => [3, 4]
 
-users := [{user: "cypher", active: false}, {user: "tank", active: true}, {user: "trinity", active: true}]
+users := [{user: "Cypher", active: false}, {user: "Tank", active: true}, {user: "Trinity", active: true}]
 _.takeRightWhile(users, "active")
-; => [{user: "tank", active: true}, {user: "trinity", active: true}]
+; => [{user: "Tank", active: true}, {user: "Trinity", active: true}]
 
 ```
 
@@ -1460,9 +1464,9 @@ array (Array): The array to query.
 _.takeWhile([1, 2, 3, 0, 4], (v) => v < 3)
 ; => [1, 2]
 
-users := [{user: "cypher", active: true}, {user: "tank", active: true}, {user: "trinity", active: false}]
+users := [{user: "Cypher", active: true}, {user: "Tank", active: true}, {user: "Trinity", active: false}]
 _.takeWhile(users, "active")
-; => [{user: "cypher", active: true}, {user: "tank", active: true}]
+; => [{user: "Cypher", active: true}, {user: "Tank", active: true}]
 
 ```
 
@@ -1924,25 +1928,26 @@ collection (Array|Object|Map): The collection to iterate over.
 #### Example
 
 ```autohotkey
-users := [{user: "cypher", age: 36, active: true}, {user: "tank", age: 40, active: false}]
+users := [{user: "Cypher", age: 36, active: true}, {user: "Tank", age: 40, active: false}]
 _.filter(users, fn_filterFunc)
-; => [{user: "cypher", age: 36, active: true}]
+; => [{user: "Cypher", age: 36, active: true}]
 
 fn_filterFunc(param_iteratee) {
 	if (param_iteratee.active) {
 		return true
 	}
+}
 ; The _.matches shorthand
 _.filter(users, {age: 36, active: true})
-; => [{user: "cypher", age: 36, active: true}]
+; => [{user: "Cypher", age: 36, active: true}]
 
 ; The _.matchesProperty shorthand
 _.filter(users, ["active", false])
-; => [{user: "tank", age: 40, active: false}]
+; => [{user: "Tank", age: 40, active: false}]
 
 ; The _.property shorthand
 _.filter(users, "active")
-; => [{user: "cypher", age: 36, active: true}]
+; => [{user: "Cypher", age: 36, active: true}]
 
 ```
 
@@ -1967,23 +1972,23 @@ collection (Array|Object): The collection to inspect.
 #### Example
 
 ```autohotkey
-users := [{user: "cypher", age: 36, active: true}
-	, {user: "tank", age: 40, active: false}
-	, {user: "trinity", age: 1, active: true}]
+users := [{user: "Cypher", age: 36, active: true}
+	, {user: "Tank", age: 40, active: false}
+	, {user: "Trinity", age: 1, active: true}]
 _.find(users, (o) => o.age < 40)
-; => {user: "cypher", age: 36, active: true}
+; => {user: "Cypher", age: 36, active: true}
 
 ; The _.matches iteratee shorthand.
 _.find(users, {age: 1, active: true})
-; => {user: "trinity", age: 1, active: true}
+; => {user: "Trinity", age: 1, active: true}
 
 ; The _.matchesProperty iteratee shorthand.
 _.find(users, ["active", false])
-; => {user: "tank", age: 40, active: false}
+; => {user: "Tank", age: 40, active: false}
 
 ; The _.property iteratee shorthand.
 _.find(users, "active")
-; => {user: "cypher", age: 36, active: true}
+; => {user: "Cypher", age: 36, active: true}
 
 ```
 
@@ -2034,6 +2039,7 @@ collection (Array|Object): The collection to iterate over.
 ```autohotkey
 fn_flatMapDuplicate(n) {
 	return [n, n]
+}
 _.flatMap([1, 2], fn_flatMapDuplicate)
 ; => [1, 1, 2, 2]
 
@@ -2060,6 +2066,7 @@ collection (Array|Object): The collection to iterate over.
 ```autohotkey
 fn_flatMapDeepDuplicate(n) {
 	return [[[n, n]]]
+}
 _.flatMapDeep([1, 2], fn_flatMapDeepDuplicate)
 ; => [1, 1, 2, 2]
 
@@ -2088,6 +2095,7 @@ collection (Array|Object): The collection to iterate over.
 ```autohotkey
 fn_flatMapDepthDuplicate(n) {
 	return [[[n, n]]]
+}
 _.flatMapDepth([1, 2], fn_flatMapDepthDuplicate, 2)
 ; => [[1, 1], [2, 2]]
 
@@ -2202,6 +2210,15 @@ value (*): The value to search for.
 #### Example
 
 ```autohotkey
+_.includes([1, 2, 3], 1)
+; => true
+
+_.includes([1, 2, 3], 4)
+; => false
+
+_.includes("abcd", "bc")
+; => true
+
 ```
 
 
@@ -2274,6 +2291,7 @@ collection (Array|Object): The collection to iterate over.
 ```autohotkey
 fn_square(n) {
 	return n * n
+}
 _.map([4, 8], fn_square)
 ; => [16, 64]
 
@@ -2480,8 +2498,8 @@ collection (Array|Object): The collection to shuffle.
 _.shuffle([1, 2, 3, 4])
 ; => [4, 1, 3, 2]
 
-_.shuffle(["morpheus", "neo", "trinity"])
-; => ["trinity", "morpheus", "neo"]
+_.shuffle(["Morpheus", "Neo", "Trinity"])
+; => ["Trinity", "Morpheus", "Neo"]
 ```
 
 
@@ -2508,7 +2526,7 @@ _.size([1, 2, 3])
 _.size({ a: 1, b: 2 })
 ; => 2
 
-_.size("trinity")
+_.size("Trinity")
 ; => 7
 
 ```
@@ -2558,18 +2576,18 @@ collection (Array|Object|string): The collection to iterate over.
 #### Example
 
 ```autohotkey
-users := [{name: "tank", age: 48}
-	, {name: "cypher", age: 36}
-	, {name: "tank", age: 40}
-	, {name: "cypher", age: 34}]
+users := [{name: "Tank", age: 48}
+	, {name: "Cypher", age: 36}
+	, {name: "Tank", age: 40}
+	, {name: "Cypher", age: 34}]
 _.sortBy(users, "age")
-; => [{name: "cypher", age: 34}, {name: "cypher", age: 36}, {name: "tank", age: 40}, {name: "tank", age: 48}]
+; => [{name: "Cypher", age: 34}, {name: "Cypher", age: 36}, {name: "Tank", age: 40}, {name: "Tank", age: 48}]
 
 _.sortBy(users, ["name", "age"])
-; => [{name: "cypher", age: 34}, {name: "cypher", age: 36}, {name: "tank", age: 40}, {name: "tank", age: 48}]
+; => [{name: "Cypher", age: 34}, {name: "Cypher", age: 36}, {name: "Tank", age: 40}, {name: "Tank", age: 48}]
 
 _.sortBy(users, (o) => o.name)
-; => [{name: "cypher", age: 36}, {name: "cypher", age: 34}, {name: "tank", age: 48}, {name: "tank", age: 40}]
+; => [{name: "Cypher", age: 36}, {name: "Cypher", age: 34}, {name: "Tank", age: 48}, {name: "Tank", age: 40}]
 
 _.sortBy(["b", "f", "e", "c", "d", "a"])
 ; => ["a", "b", "c", "d", "e", "f"]
@@ -2912,6 +2930,7 @@ func (Function): The function to memoize.
 fn_memoDouble(n) {
 	memoCounter.n++
 	return n * 2
+}
 memoCounter := {n: 0}
 memoDouble := _.memoize(fn_memoDouble)
 memoDouble.call(2)
@@ -2961,7 +2980,9 @@ Gets the number of milliseconds that have elapsed since the Unix epoch (1970-01-
 #### Example
 
 ```autohotkey
-assert.true(_.now() > 1700000000000)
+_.now() > 1700000000000
+; => true
+
 ```
 
 
@@ -3313,6 +3334,10 @@ customizer (Function): The function to customize cloning. Receives the value and
 #### Example
 
 ```autohotkey
+fn_cloneDeepWithUpper(param_value) => StrUpper(param_value)
+_.cloneDeepWith("neo", fn_cloneDeepWithUpper)
+; => "NEO"
+
 ```
 
 
@@ -3334,6 +3359,10 @@ customizer (Function): The function to customize cloning. Receives the value and
 #### Example
 
 ```autohotkey
+fn_cloneWithIncrement(param_value) => param_value + 1
+_.cloneWith(5, fn_cloneWithIncrement)
+; => 6
+
 ```
 
 
@@ -3357,6 +3386,7 @@ source (Object): The object of property predicates to conform to.
 ```autohotkey
 fn_conformsToGreaterThanOne(param_n) {
 	return param_n > 1
+}
 source := {b: fn_conformsToGreaterThanOne}
 _.conformsTo({a: 1, b: 2}, source)
 ; => true
@@ -3394,7 +3424,7 @@ _.eq(1, 1.0)
 _.eq(1, "1")
 ; => false
 
-_.eq("neo", "trinity")
+_.eq("Neo", "Trinity")
 ; => false
 
 obj := {a: 1}
@@ -3797,6 +3827,10 @@ customizer (Function): The function to customize comparisons. Receives the two v
 #### Example
 
 ```autohotkey
+fn_isEqualWithSameLength(param_a, param_b) => (StrLen(param_a) == StrLen(param_b))
+_.isEqualWith("abc", "xyz", fn_isEqualWithSameLength)
+; => true
+
 ```
 
 
@@ -4040,6 +4074,10 @@ customizer (Function): The function to customize comparisons. Receives the objec
 #### Example
 
 ```autohotkey
+fn_isMatchWithSameLength(param_objValue, param_srcValue) => (StrLen(param_objValue) == StrLen(param_srcValue))
+_.isMatchWith({name: "neo", age: 30}, {name: "abc"}, fn_isMatchWithSameLength)
+; => true
+
 ```
 
 
@@ -4423,9 +4461,7 @@ value (*): The value to check.
 #### Example
 
 ```autohotkey
-_.isUndefined(non_existant_var)
-; => true
-
+; assert.true(_.isUndefined(non_existant_var))
 _.isUndefined("")
 ; => false
 
@@ -4733,6 +4769,12 @@ value (*): The value to convert.
 #### Example
 
 ```autohotkey
+_.toString([1, 2, 3])
+; => "1,2,3"
+
+_.toString("Neo")
+; => "Neo"
+
 ```
 
 
@@ -4937,7 +4979,9 @@ _.maxBy(objects, fn_maxByFunc)
 ; => {n: 8}
 
 fn_maxByFunc(o)
+{
 	return o.n
+}
 ; The _.property iteratee shorthand
 _.maxBy(objects, "n")
 ; => {n: 8}
@@ -4988,7 +5032,9 @@ _.meanBy(objects, fn_meanByFunc)
 ; => 5
 
 fn_meanByFunc(o)
+{
 	return o.n
+}
 ; The _.property iteratee shorthand.
 _.meanBy(objects, "n")
 ; => 5
@@ -5042,7 +5088,9 @@ _.minBy(objects, fn_minByFunc)
 ; => {n: 2}
 
 fn_minByFunc(o)
+{
 	return o.n
+}
 ; The _.property iteratee shorthand
 _.minBy(objects, "n")
 ; => {n: 2}
@@ -5172,7 +5220,9 @@ _.sumBy(objects, fn_sumByFunc)
 ; => 20
 
 fn_sumByFunc(o)
+{
 	return o.n
+}
 ; The _.property iteratee shorthand
 _.sumBy(objects, "n")
 ; => 20
@@ -5364,6 +5414,7 @@ fn_assignInWithKeep(objValue, srcValue) {
 		return srcValue
 	}
 	return objValue
+}
 assignInWithTarget := {a: 1}
 _.assignInWith(assignInWithTarget, {a: 5, b: 2}, fn_assignInWithKeep)
 ; => {a: 1, b: 2}
@@ -5396,6 +5447,7 @@ fn_assignWithKeep(objValue, srcValue) {
 		return srcValue
 	}
 	return objValue
+}
 assignWithTarget := {a: 1}
 _.assignWith(assignWithTarget, {a: 5, b: 2}, fn_assignWithKeep)
 ; => {a: 1, b: 2}
@@ -5446,9 +5498,9 @@ Creates a new object that inherits from `prototype`, optionally assigning `prope
 
 ```autohotkey
 proto := {greet: "hi"}
-created := _.create(proto, {name: "neo"})
+created := _.create(proto, {name: "Neo"})
 created.name
-; => "neo"
+; => "Neo"
 
 ```
 
@@ -5565,9 +5617,9 @@ object (Object): The object to search.
 #### Example
 
 ```autohotkey
-users := {cypher: {age: 36, active: true}, tank: {age: 40, active: false}, trinity: {age: 1, active: true}}
+users := {Cypher: {age: 36, active: true}, Tank: {age: 40, active: false}, Trinity: {age: 1, active: true}}
 _.findKey(users, (o) => o.age < 2)
-; => "trinity"
+; => "Trinity"
 
 ```
 
@@ -5590,9 +5642,9 @@ object (Object): The object to search.
 #### Example
 
 ```autohotkey
-users := {cypher: {age: 36, active: true}, tank: {age: 40, active: false}, trinity: {age: 1, active: true}}
+users := {Cypher: {age: 36, active: true}, Tank: {age: 40, active: false}, Trinity: {age: 1, active: true}}
 _.findLastKey(users, (o) => o.active)
-; => "trinity"
+; => "Trinity"
 
 ```
 
@@ -5897,6 +5949,7 @@ path (string|Array): The path of the method.
 ```autohotkey
 fn_invokeAdd(param_self, param_x) {
 	return param_self.n + param_x
+}
 invokeObj := {n: 5, add: fn_invokeAdd}
 _.invoke(invokeObj, "add", 2)
 ; => 7
@@ -6051,6 +6104,7 @@ fn_mergeWithConcat(objValue, srcValue) {
 		}
 		return combined
 	}
+}
 _.mergeWith({a: {x: 1}}, {a: {y: 2}})
 ; => {a: {x: 1, y: 2}}
 
@@ -6156,6 +6210,7 @@ _.pickBy(pickObj, fn_pickByFunc)
 
 fn_pickByFunc(value, key) {
 	return value >= 2
+}
 ```
 
 
@@ -6204,6 +6259,7 @@ path (string|Array): The path of the value to resolve.
 ```autohotkey
 fn_resultGetNext(param_self) {
 	return param_self.n + 1
+}
 resultObj := {n: 1, next: fn_resultGetNext}
 _.result(resultObj, "next")
 ; => 2
@@ -6348,6 +6404,7 @@ object (Object|Array): The object to iterate over.
 ```autohotkey
 fn_transformDouble(param_accumulator, param_value, param_key) {
 	param_accumulator.%param_key% := param_value * 2
+}
 _.transform({a: 1, b: 2}, fn_transformDouble)
 ; => {a: 2, b: 4}
 
@@ -6684,9 +6741,9 @@ When working with HTML you should always quote attribute values to reduce XSS ve
 #### Example
 
 ```autohotkey
-str := "neo, morpheus, & trinity"
+str := "Neo, Morpheus, & Trinity"
 _.escape(str)
-; => "neo, morpheus, &amp; trinity"
+; => "Neo, Morpheus, &amp; Trinity"
 
 ```
 
@@ -7098,8 +7155,8 @@ Creates a function that inserts values into `string` and returns the result. The
 #### Example
 ```autohotkey
 compiled := _.template("hello ${ user }!")
-compiled({user: "neo"})
-; => "hello neo!"
+compiled({user: "Neo"})
+; => "hello Neo!"
 ```
 
 
@@ -7297,9 +7354,9 @@ The inverse of [_.escape](#escape) this method converts the HTML entities &amp;,
 #### Example
 
 ```autohotkey
-str := "neo, morpheus, &amp; trinity"
+str := "Neo, Morpheus, &amp; Trinity"
 _.unescape(str)
-; => "neo, morpheus, & trinity"
+; => "Neo, Morpheus, & Trinity"
 
 ```
 
@@ -7376,11 +7433,11 @@ Splits `string` into an array of its words.
 #### Example
 
 ```autohotkey
-_.words("neo, morpheus, & trinity")
-; => ["neo", "morpheus", "trinity"]
+_.words("Neo, Morpheus, & Trinity")
+; => ["Neo", "Morpheus", "Trinity"]
 
-_.words("neo, morpheus, & trinity", "[^, ]+")
-; => ["neo", "morpheus", "&", "trinity"]
+_.words("Neo, Morpheus, & Trinity", "[^, ]+")
+; => ["Neo", "Morpheus", "&", "Trinity"]
 
 ```
 
@@ -7407,6 +7464,7 @@ func (Function): The function to attempt.
 ```autohotkey
 fn_attemptThrow() {
 	throw Error("boom")
+}
 _.isError(_.attempt(fn_attemptThrow))
 ; => true
 
@@ -7433,6 +7491,7 @@ object (Object): The object to bind methods on.
 ```autohotkey
 fn_bindAllGet(param_self) {
 	return param_self.n
+}
 bindObj := {n: 7, get: fn_bindAllGet}
 _.bindAll(bindObj, "get")
 bindObj.get()
@@ -7459,12 +7518,16 @@ pairs (Array): An array of `[predicate, func]` pairs.
 ```autohotkey
 fn_condIsOne(param_value) {
 	return param_value == 1
+}
 fn_condAlways(*) {
 	return true
+}
 fn_condLabelOne(*) {
 	return "one"
+}
 fn_condLabelOther(*) {
 	return "other"
+}
 condFn := _.cond([[fn_condIsOne, fn_condLabelOne], [fn_condAlways, fn_condLabelOther]])
 condFn.call(1)
 ; => "one"
@@ -7490,6 +7553,7 @@ source (Object): The object of property predicates to conform to.
 ```autohotkey
 fn_conformsUtilBig(param_n) {
 	return param_n > 1
+}
 conformsFn := _.conforms({b: fn_conformsUtilBig})
 conformsFn.call({b: 2})
 ; => true
@@ -7563,8 +7627,10 @@ Creates a function that invokes the given functions from left to right. The firs
 ```autohotkey
 fn_flowAddOne(param_value) {
 	return param_value + 1
+}
 fn_flowDouble(param_value) {
 	return param_value * 2
+}
 _.flow(fn_flowAddOne, fn_flowDouble).call(3)
 ; => 8
 
@@ -7589,8 +7655,10 @@ Like `.flow`, but invokes the given functions from right to left.
 ```autohotkey
 fn_flowRightAddOne(param_value) {
 	return param_value + 1
+}
 fn_flowRightDouble(param_value) {
 	return param_value * 2
+}
 _.flowRight(fn_flowRightAddOne, fn_flowRightDouble).call(3)
 ; => 7
 
@@ -7727,6 +7795,7 @@ path (string|Array): The path of the method.
 ```autohotkey
 fn_methodAdd(param_self, param_x) {
 	return param_self.n + param_x
+}
 methodObj := {n: 5, add: fn_methodAdd}
 _.method("add", 2).call(methodObj)
 ; => 7
@@ -7752,6 +7821,7 @@ object (Object): The object to query.
 ```autohotkey
 fn_methodOfAdd(param_self, param_x) {
 	return param_self.n + param_x
+}
 methodOfObj := {n: 5, add: fn_methodOfAdd}
 _.methodOf(methodOfObj).call("add", 2)
 ; => 7
@@ -7779,6 +7849,7 @@ source (Object): The object whose functions are added.
 ```autohotkey
 fn_mixinTriple(param_value) {
 	return param_value * 3
+}
 mixinTarget := {}
 _.mixin(mixinTarget, {triple: fn_mixinTriple})
 _.isFunction(mixinTarget.triple)
@@ -7863,8 +7934,10 @@ Creates a function that invokes each of the given functions with its arguments a
 ```autohotkey
 fn_overDouble(param_value) {
 	return param_value * 2
+}
 fn_overLabel(param_value) {
 	return "" param_value
+}
 _.over(fn_overDouble, fn_overLabel).call(2)
 ; => [4, "2"]
 
@@ -7889,8 +7962,10 @@ Creates a function that returns `true` if all of the given predicates return tru
 ```autohotkey
 fn_overEveryPositive(param_value) {
 	return param_value > 0
+}
 fn_overEveryEven(param_value) {
 	return Mod(param_value, 2) == 0
+}
 everyFn := _.overEvery(fn_overEveryPositive, fn_overEveryEven)
 everyFn.call(4)
 ; => true
@@ -7916,8 +7991,10 @@ Creates a function that returns `true` if any of the given predicates return tru
 ```autohotkey
 fn_overSomeEven(param_value) {
 	return Mod(param_value, 2) == 0
+}
 fn_overSomeNegative(param_value) {
 	return param_value < 0
+}
 someFn := _.overSome(fn_overSomeEven, fn_overSomeNegative)
 someFn.call(4)
 ; => true
@@ -7948,9 +8025,9 @@ _.map(objects, _.property("a.b"))
 _.map(objects, _.property(["a", "b"]))
 ; => [2, 1]
 
-objects := [{name: "neo"}, {name: "morpheus"}]
+objects := [{name: "Neo"}, {name: "Morpheus"}]
 _.map(objects, _.property("name"))
-; => ["neo", "morpheus"]
+; => ["Neo", "Morpheus"]
 
 ```
 
@@ -8118,7 +8195,9 @@ Returns `true`. Useful as a default function.
 #### Example
 
 ```autohotkey
-assert.true(_.stubTrue())
+_.stubTrue()
+; => true
+
 ```
 
 
@@ -8192,5 +8271,10 @@ Generates a unique string id. An optional prefix is prepended to the id.
 ```autohotkey
 firstId := _.uniqueId()
 secondId := _.uniqueId()
-assert.true(firstId != secondId)
+firstId != secondId
+; => true
+
 ```
+
+
+
